@@ -31,11 +31,18 @@ Time: ${timestamp}"
 if [ "$action" = "add" ]; then
     # Send notification
     curl \
-        -H "Title: ${hostname} has connected to the network." \
+        -H "Title: ${hostname} > ${script_name}" \
 	-H "Click: https://api.macvendors.com/${mac:0:8}:00:00:00" \
         -d "${payload}" \
         https://ntfy.sh/${script_name}
+elif [ "$action" = "del" ]; then
 
+     curl \
+         -H "Title: ${hostname} < ${script_name}" \
+	 -H "Click: https://api.macvendors.com/${mac:0:8}:00:00:00" \
+         -H p:2 \
+         -d "${payload2}" \
+         https://ntfy.sh/${script_name}
 # Uncomment the following block if you want to handle other actions
 # else
 #     payload2="
