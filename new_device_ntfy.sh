@@ -29,31 +29,28 @@ Time: ${timestamp}"
 
 # Check if the action is 'add'
 if [ "$action" = "add" ]; then
-    # Send notification
-    curl \
-        -H "Title: ${hostname} > ${script_name}" \
-	-H "Click: https://api.macvendors.com/${mac:0:8}:00:00:00" \
-        -d "${payload}" \
-        https://ntfy.sh/${script_name}
+
+    (
+        curl -fsS --max-time 10 \
+            -H "Title: ${hostname} > ${script_name}" \
+            -H "Click: https://api.macvendors.com/${mac}" \
+            -d "${payload}" \
+            "https://ntfy.sh/${script_name}"
+    ) >/dev/null 2>&1 &
+
 elif [ "$action" = "del" ]; then
 
-     curl \
-         -H "Title: ${hostname} < ${script_name}" \
-	 -H "Click: https://api.macvendors.com/${mac:0:8}:00:00:00" \
-         -H p:2 \
-         -d "${payload2}" \
-         https://ntfy.sh/${script_name}
-# Uncomment the following block if you want to handle other actions
-# else
-#     payload2="
-#     Action: $action"
-#     curl \
-#         -H "Title: ${hostname} has performed a different action on the network." \
-#         -d "${payload2}" \
-#         https://ntfy.sh/${script_name}
+    (
+        curl -fsS --max-time 10 \
+            -H "Title: ${hostname} < ${script_name}" \
+            -H "Click: https://api.macvendors.com/${mac}" \
+            -H "Priority: 2" \
+            -d "${payload}" \
+            "https://ntfy.sh/${script_name}"
+    ) >/dev/null 2>&1 &
 
 fi
 
-
+exit 0
 
 
