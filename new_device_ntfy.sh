@@ -9,6 +9,8 @@
 # Replace <your_ntfy_topic> with a unique topic to receive messages through ntfy (http://ntfy.sh/<your_ntfy_topic>).
 # Put the following in Services > Dnsmasq > Additional Options: "dhcp-script=/tmp/www/<your_ntfy_topic>.sh" and click "Apply".
 
+logger -t NTFY-Script "DHCP Event: Aktion=$1 MAC=$2 IP=$3 Hostname=$4"
+
 # DNSMasq arguments with defaults
 action="${1:-act}"        # Default action is 'op' if not provided
 mac="${2:-mac}"          # Default MAC address is 'mac' if not provided
